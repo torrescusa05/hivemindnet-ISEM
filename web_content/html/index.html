@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Landing page moderna y atractiva">
+  <title>HiveMindNET - Home</title>
+
+  <!-- Logo -->
+  <link rel="icon" href="img/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css?v=1.1">
+</head>
+
+<body>
+
+  <!-- Menú de navegación -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top py-3">
+    <div class="container">
+      <a class="navbar-brand fs-3" href="#"><img src="img/titulo.png"></a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link mx-2" href="#about">Sobre HiveMindNET</a></li>
+          <li class="nav-item"><a class="nav-link mx-2" href="#features">Características</a></li>
+          <li class="nav-item"><a class="nav-link mx-2" href="#pricing">Planes</a></li>
+          <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+            <a id="loginBtn" class="btn btn-custom px-4 py-2 w-100" href="login.html">Iniciar Sesión</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sección principal -->
+  <section class="hero-section text-center">
+    <div class="hero-glow"></div>
+    <div class="container relative z-1">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <h1 class="hero-title fade-in-up">
+            Engañar, detectar, resolver y <br><span>defender.</span>
+          </h1>
+          <p class="hero-subtitle fade-in-up" style="transition-delay: 0.1s;">
+            Transforma tu sistema de ciberdefensa en realidad, con nuestro sistema de HoneyPots de alto rendimiento.
+            <br class="d-none d-md-block"> Diseñado para detectar y neutralizar amenazas antes de que vulneren tus
+            sistemas.
+          </p>
+          <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 fade-in-up"
+            style="transition-delay: 0.2s;">
+            <a href="#about" class="btn btn-custom">Empezar ahora</a>
+            <a href="#" class="btn btn-outline-custom">Ver demo en vivo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Imagen de ejemplo-->
+      <div class="row mt-5 pt-4 pb-5 mb-5 fade-in-up" style="transition-delay: 0.4s;">
+        <div class="col-12 px-lg-5">
+          <div
+            style="border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 30px 60px rgba(0,0,0,0.6);">
+            <img src="img/imagen-demostracion.png" alt="Dashboard Preview" class="img-fluid"
+              style="width: 100%; height: auto; object-fit: cover; max-height: 500px; opacity: 0.85;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Introducción HoneyPot -->
+  <section id="about" class="intro-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0 fade-in-up">
+          <h2 class="fw-bold mb-4 text-white fs-1">¿Qué es un <span
+              style="color: var(--secondary-color);">HoneyPot</span>?</h2>
+          <p class="text-secondary fs-5 mb-4" style="text-align: justify;">
+            Un HoneyPot (tarro de miel) es un sistema trampa diseñado proactivamente para ser atacado. Su función
+            principal es simular vulnerabilidades para atraer a posibles atacantes y aislarlos del resto de tu red
+            legítima.
+          </p>
+          <p class="text-secondary fs-5 mb-4" style="text-align: justify;">
+            Al monitorizar las acciones de los ciberdelincuentes dentro del HoneyPot, nuestros sistemas de HiveMindNET
+            recopilan inteligencia crítica sobre sus tácticas y orígenes, permitiendo fortalecer defensas antes de que
+            ocurra una brecha real.
+          </p>
+          <ul class="list-unstyled text-secondary fs-5 mb-0 mt-4">
+            <li class="mb-3 d-flex align-items-center"><span class="me-3 fs-4"
+                style="color: var(--secondary-color);">✓</span> Monitoreo en tiempo real</li>
+            <li class="mb-3 d-flex align-items-center"><span class="me-3 fs-4"
+                style="color: var(--secondary-color);">✓</span> Contención automatizada</li>
+            <li class="mb-0 d-flex align-items-center"><span class="me-3 fs-4"
+                style="color: var(--secondary-color);">✓</span> Inteligencia contra amenazas</li>
+          </ul>
+        </div>
+        <div class="col-lg-6 ps-lg-5 fade-in-up" style="transition-delay: 0.2s;">
+          <div class="position-relative text-center">
+            <div
+              style="position: absolute; top: 10%; left: 10%; right: 10%; bottom: 10%; background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); border-radius: 50%; opacity: 0.15; filter: blur(40px); z-index: -1;">
+            </div>
+            <img src="img/logo.png" alt="Honeypot Security" class="img-fluid honeypot-logo">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de caracteristicas -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <div class="text-center mb-3 fade-in-up">
+        <h2 class="fw-bold mb-3 fs-1 text-white">Todo lo que tu red coorporativa necesita</h2>
+        <p class="text-secondary fs-5">Herramientas poderosas diseñadas para proteger tu red ante cualquier extraño.</p>
+      </div>
+
+      <div class="row g-4 pt-1">
+        <!-- Primera característica-->
+        <div class="col-lg-4 col-md-6 fade-in-up" style="transition-delay: 0.1s;">
+          <div class="feature-card">
+            <div class="feature-watermark">🚀</div>
+            <div class="feature-icon">🚀</div>
+            <h4 class="fw-bold mb-3 text-white">Rendimiento Extremo</h4>
+            <p class="text-secondary">Nuestra infraestructura está optimizada para ofrecer tiempos de carga
+              rápidos y una interactividad inigualable.</p>
+          </div>
+        </div>
+        <!-- Segunda característica -->
+        <div class="col-lg-4 col-md-6 fade-in-up" style="transition-delay: 0.2s;">
+          <div class="feature-card">
+            <div class="feature-watermark">🛡️</div>
+            <div class="feature-icon">🛡️</div>
+            <h4 class="fw-bold mb-3 text-white">Seguridad Avanzada</h4>
+            <p class="text-secondary">Tus datos están blindados con la última tecnología de encriptación y
+              monitorización activa contra amenazas 24/7.</p>
+          </div>
+        </div>
+        <!-- Tercera característica -->
+        <div class="col-lg-4 col-md-6 fade-in-up" style="transition-delay: 0.3s;">
+          <div class="feature-card">
+            <div class="feature-watermark">🔍</div>
+            <div class="feature-icon">🔍</div>
+            <h4 class="fw-bold mb-3 text-white">Informes Forenses</h4>
+            <p class="text-secondary">Obtén análisis detallados y reportes forenses para entender a fondo cualquier
+              incidencia en tu red.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de planes -->
+  <section id="pricing" class="pricing-section">
+    <div class="container px-md-5">
+      <div class="text-center mb-4 fade-in-up">
+        <h2 class="fw-bold mb-2 fs-1 text-white">Nuestros Planes</h2>
+        <p class="text-secondary fs-6">Elige la protección que mejor se adapte al tamaño de tu red.</p>
+      </div>
+
+      <div class="row justify-content-center g-3 px-lg-5">
+        <!-- Plan 1: Activo -->
+        <div class="col-lg-5 col-md-6 fade-in-up" style="transition-delay: 0.1s;">
+          <div class="pricing-card" style="padding: 2.5rem 1.5rem;">
+            <div class="pricing-watermark">🍯</div>
+            <h4 class="fw-bold text-white mb-2">Básico (PYMES)</h4>
+            <p class="text-secondary mb-0">Para redes pequeñas e individuales</p>
+            <div class="pricing-price">45€<span class="fs-5 text-secondary fw-normal">/mes</span></div>
+            <ul class="list-unstyled text-start text-secondary mb-4">
+              <li class="mb-2">✓ 1 HoneyPot activo</li>
+              <li class="mb-2">✓ Alertas por correo electrónico</li>
+              <li class="mb-2">✓ Informes mensuales desde nuestro panel privado</li>
+              <li class="mb-2">✓ Panel de noticias y actualizaciones</li>
+              <li class="mb-2">✗ Informes en tiempo real</li>
+              <li class="mb-2">✗ Un café cortado por mes</li>
+            </ul>
+            <a href="#" class="btn btn-outline-custom w-100 mt-auto">Consultar Plan</a>
+          </div>
+        </div>
+
+        <!-- Plan 2: Próximamente -->
+        <div class="col-lg-5 col-md-6 fade-in-up" style="transition-delay: 0.2s;">
+          <div class="pricing-card disabled position-relative" style="padding: 2.5rem 1.5rem;">
+            <div class="pricing-watermark">🍯</div>
+            <span class="badge position-absolute top-0 end-0 m-4 p-2"
+              style="background: var(--primary-color); color: white; border-radius: 8px;">Próximamente</span>
+            <h4 class="fw-bold text-white mb-2">Profesional</h4>
+            <p class="text-secondary mb-0">Para infraestructuras críticas corporativas</p>
+            <div class="pricing-price">--€<span class="fs-5 text-secondary fw-normal">/mes</span></div>
+            <ul class="list-unstyled text-start text-secondary mb-4">
+              <li class="mb-2">✓ 3 HoneyPots</li>
+              <li class="mb-2">✓ Alertas por correo electrónico</li>
+              <li class="mb-2">✓ Informes mensuales desde nuestro panel privado</li>
+              <li class="mb-2">✓ Panel de noticias y actualizaciones</li>
+              <li class="mb-2">✓ Informes en tiempo real</li>
+              <li class="mb-2">✓ Un café cortado por mes</li>
+            </ul>
+            <button class="btn btn-outline-secondary w-100 mt-auto" disabled>No disponible</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección Referencia API -->
+      <div class="row mt-5 pt-4 fade-in-up api-reference-row">
+        <div class="col-12 px-lg-5">
+          <div class="d-flex flex-column flex-lg-row align-items-stretch api-reference-card">
+
+            <!-- Izquierda -->
+            <div class="p-4 p-md-5 col-lg-5 d-flex flex-column justify-content-center">
+              <div class="mb-4 d-inline-flex align-items-center justify-content-center flex-shrink-0 api-reference-icon"
+                style="color: #6366f1; background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.2);">
+                {}
+              </div>
+              <h4 class="fw-bold text-white mb-2">Configuración Automatizada</h4>
+              <p class="text-secondary mb-4 api-reference-text">Los planes pueden aprovisionarse
+                programáticamente a través de nuestra API.</p>
+              <div>
+                <a href="#" class="text-decoration-none fw-bold api-reference-link" style="color: #6366f1;">
+                  Leer Documentación API <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Derecha (Código) -->
+            <div class="col-lg-7 p-4 p-md-5 d-flex align-items-center api-reference-code-container">
+              <pre class="mb-0 w-100 api-reference-pre">
+<span class="code-comment">// GET /api/v1/plans/professional/preview</span>
+<span class="code-punctuation">{</span><span class="code-key">"plan_id"</span><span class="code-punctuation">: </span><span class="code-string">"pro_tier_v2"</span><span class="code-punctuation">,</span><span class="code-key">"billing"</span><span class="code-punctuation">: {</span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección Panel Noticias -->
+      <div class="row mt-5 pt-2 fade-in-up api-reference-row" style="transition-delay: 0.4s;">
+        <div class="col-12 px-lg-5">
+          <div class="d-flex flex-column flex-lg-row-reverse align-items-stretch api-reference-card">
+
+            <!-- Derecha (Texto) -->
+            <div class="p-4 p-md-5 col-lg-5 d-flex flex-column justify-content-center">
+              <div class="mb-4 d-inline-flex align-items-center justify-content-center flex-shrink-0 api-reference-icon"
+                style="color: var(--primary-color); background: rgba(255, 123, 0, 0.1); border: 1px solid rgba(255, 123, 0, 0.2); font-family: 'Inter', sans-serif;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                  <path d="M18 14h-8" />
+                  <path d="M15 18h-5" />
+                  <path d="M10 6h8v4h-8V6Z" />
+                </svg>
+              </div>
+              <h4 class="fw-bold text-white mb-2">Panel Privado de Noticias</h4>
+              <p class="text-secondary mb-4 api-reference-text">Mantente al tanto de las últimas noticias
+                descubiertas y las tácticas de los atacantes analizadas en tiempo real.</p>
+              <div>
+                <a href="#" class="text-decoration-none fw-bold api-reference-link"
+                  style="color: var(--primary-color);">
+                  Descubrir Plataforma <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Izquierda (Contenido Visual) -->
+            <div class="col-lg-7 p-4 p-md-5 d-flex align-items-center api-reference-code-container"
+              style="border-right: 1px solid rgba(255, 255, 255, 0.05); border-left: none; background: url('img/imagen-demostracion.png') center/cover no-repeat; min-height: 250px; position: relative;">
+              <div
+                style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 100%);">
+              </div>
+              <div class="position-relative z-1">
+                <span class="badge mb-3"
+                  style="background: rgba(255, 123, 0, 0.2); color: var(--primary-color); border: 1px solid rgba(255, 123, 0, 0.3);">Último
+                  Reporte</span>
+                <h5 class="text-white fw-bold">Análisis de campaña de Ransomware ALPHV</h5>
+                <p class="text-secondary small mb-0">Nuestros nodos caputuraron un nuevo vector de ataque evadiendo
+                  soluciones EDR tradicionales.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row justify-content-between gy-5">
+        <div class="col-lg-4 col-md-12">
+          <h5 class="text-white fw-bold mb-3 fs-4"><img src="img/titulo.png" alt="HiveMindNET Logo"
+              style="max-width: 250px; height: auto;"></h5>
+          <p class="pe-lg-5">Apostando por el futuro de la seguridad informática. Proyecto nacido por gente que no se
+            conforman con poco.</p>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6">
+          <h6 class="text-white mb-4 fw-bold">Producto</h6>
+          <ul class="list-unstyled">
+            <li class="mb-3"><a href="#">Características</a></li>
+            <li class="mb-3"><a href="#">Precios y Planes</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6">
+          <h6 class="text-white mb-4 fw-bold">Recursos</h6>
+          <ul class="list-unstyled">
+            <li class="mb-3"><a href="#">Documentación API</a></li>
+            <li class="mb-3"><a href="#">Repositorio GitHub</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4 col-12">
+          <h6 class="text-white mb-4 fw-bold">Empresa</h6>
+          <ul class="list-unstyled">
+            <li class="mb-3"><a href="#">Acerca de</a></li>
+            <li class="mb-3"><a href="#">Ubicaciones</a></li>
+            <li class="mb-3"><a href="#">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <div
+        class="border-top border-secondary mt-5 pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <p class="mb-2 mb-md-0">&copy; 2026 HiveMindNET S.L | Todos los derechos reservados.</p>
+        <div class="d-flex gap-4">
+          <a href="legal.html#privacidad">Privacidad</a>
+          <a href="legal.html#condiciones">Términos</a>
+          <a href="legal.html#cookies">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Animación Scroll-->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.fade-in-up').forEach(element => {
+        observer.observe(element);
+      });
+
+      // Comprobar si el usuario ya ha iniciado sesión
+      fetch('php/check_session.php')
+        .then(response => response.json())
+        .then(data => {
+          if (data.logged_in) {
+            const loginBtn = document.getElementById('loginBtn');
+            if (loginBtn) {
+              loginBtn.textContent = 'Bienvenido, ' + data.nombre;
+              loginBtn.href = 'php/panel-crud/index.php'; 
+              loginBtn.classList.replace('btn-custom', 'btn-outline-custom'); // Opcional: estilo diferente al estar logueado
+            }
+          }
+        })
+        .catch(err => console.error("Error al comprobar sesión:", err));
+    });
+  </script>
+</body>
+
+</html>

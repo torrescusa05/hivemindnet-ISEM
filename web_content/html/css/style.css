@@ -1,0 +1,443 @@
+:root {
+  /*Naranja*/
+  --primary-color: #ff7b00;
+  /*Amarillo*/
+  --secondary-color: #ffd900;
+  /* Gris */
+  --bg-color: #111111;
+  /* Blanco */
+  --text-color: #F8FAFC;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  overflow-x: hidden;
+}
+
+section {
+  scroll-margin-top: 100px;
+}
+
+/* Menú de navegación */
+.navbar {
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  background-color: #111111 !important;
+}
+
+.navbar-brand {
+  font-weight: 800;
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.navbar-brand img {
+  width: 250px;
+  height: auto;
+}
+
+.nav-link {
+  color: var(--text-color) !important;
+  font-weight: 400;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #5f7aff !important;
+}
+
+/* Sección principal (Presentación web) */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-top: 120px;
+}
+
+/* Efecto de brillo ambiental */
+.hero-glow {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-80%);
+  width: 600px;
+  height: 600px;
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  filter: blur(120px);
+  opacity: 0.3;
+  z-index: -1;
+  border-radius: 50%;
+  animation: pulse 8s infinite alternate;
+}
+
+@keyframes pulse {
+  0% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.3;
+  }
+
+  100% {
+    transform: translateX(-50%) scale(1.1);
+    opacity: 0.5;
+  }
+}
+
+.hero-title {
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+/* Media query antigua eliminada (movida al final del archivo) */
+
+.hero-title span {
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: #94A3B8;
+  margin-bottom: 2.5rem;
+}
+
+/* Botones */
+.btn-custom {
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  border: none;
+  padding: 0.8rem 2.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-custom:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(79, 70, 229, 0.4);
+  color: white;
+}
+
+.btn-outline-custom {
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  padding: 0.8rem 2.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-custom:hover {
+  border-color: var(--primary-color);
+  background: rgba(79, 70, 229, 0.1);
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* Sección de introducción */
+.intro-section {
+  padding: 50px 0 20px 0;
+  background: linear-gradient(to bottom, var(--bg-color), #0B1120);
+}
+
+.honeypot-logo {
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.8s ease;
+  filter: drop-shadow(0 10px 15px rgba(255, 123, 0, 0.2));
+}
+
+.honeypot-logo:hover {
+  transform: scale(1.04) translateY(-3px);
+  filter: drop-shadow(0 15px 25px rgba(255, 123, 0, 0.4));
+}
+
+/* Sección de características */
+.features-section {
+  padding: 50px 0 50px;
+  background-color: #0B1120;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  padding: 3rem 2rem;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  border-color: rgb(255, 187, 0);
+}
+
+.feature-watermark {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 8rem;
+  opacity: 0.04;
+  line-height: 1;
+  pointer-events: none;
+  transition: all 0.4s ease;
+  filter: grayscale(1);
+}
+
+.feature-card:hover .feature-watermark {
+  opacity: 0.1;
+  transform: scale(1.1) rotate(-5deg);
+  filter: grayscale(0);
+}
+
+.feature-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(45deg, rgba(79, 70, 229, 0.15), rgba(236, 72, 153, 0.15));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Pricing Section */
+.pricing-section {
+  padding: 50px 0 80px 0;
+  background: linear-gradient(to bottom, #0B1120, var(--bg-color));
+}
+
+.pricing-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  padding: 3rem 2rem;
+  height: 100%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.pricing-card.disabled {
+  opacity: 0.6;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  cursor: not-allowed;
+}
+
+.pricing-card:not(.disabled):hover {
+  transform: translateY(-10px);
+  border-color: var(--primary-color);
+}
+
+.pricing-watermark {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 8rem;
+  opacity: 0.04;
+  line-height: 1;
+  pointer-events: none;
+  transition: all 0.4s ease;
+  filter: grayscale(1);
+}
+
+.pricing-card:hover .pricing-watermark {
+  opacity: 0.1;
+  transform: scale(1.1) rotate(-5deg);
+  filter: grayscale(0);
+}
+
+.pricing-price {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: white;
+  margin: 1.5rem 0;
+}
+
+/* API Reference Section */
+.api-reference-row {
+  transition-delay: 0.3s;
+}
+
+.api-reference-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.api-reference-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 217, 0, 0.1);
+  border: 1px solid rgba(255, 217, 0, 0.2);
+  color: var(--secondary-color);
+  font-weight: bold;
+  font-family: monospace;
+  font-size: 1.25rem;
+}
+
+.api-reference-text {
+  font-size: 0.95rem;
+}
+
+.api-reference-link {
+  color: var(--secondary-color);
+  font-size: 0.95rem;
+}
+
+.api-reference-link:hover {
+  text-decoration: underline;
+  color: var(--secondary-color);
+}
+
+.api-reference-code-container {
+  background: #000000;
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.api-reference-pre {
+  font-family: monospace;
+  font-size: 0.95rem;
+  color: #a1a1aa;
+  overflow-x: auto;
+}
+
+.code-comment {
+  color: #6b7280;
+}
+
+.code-punctuation {
+  color: #e5e7eb;
+}
+
+.code-key {
+  color: #93c5fd;
+}
+
+.code-string {
+  color: #a7f3d0;
+}
+
+/* Footer */
+footer {
+  background-color: #111111;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 60px 0 30px;
+  color: #E2E8F0;
+}
+
+footer a {
+  color: #94A3B8;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+footer a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+/* Scroll animacion*/
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive Media Queries */
+@media (max-width: 991px) {
+
+  /* Tablet */
+  .hero-section {
+    padding-top: 100px;
+    text-align: center;
+  }
+
+  .intro-section {
+    padding-top: 80px;
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+  }
+
+  .btn-custom,
+  .btn-outline-custom {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+
+  /* Movil */
+  .hero-section {
+    padding-top: 160px;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .hero-glow {
+    width: 300px;
+    height: 300px;
+    top: 20%;
+  }
+
+  .pricing-price {
+    font-size: 2.5rem;
+  }
+
+  .feature-card,
+  .pricing-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .feature-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .feature-watermark,
+  .pricing-watermark {
+    font-size: 6rem;
+    top: 5px;
+    right: 10px;
+  }
+
+  .intro-section h2,
+  .features-section h2,
+  .pricing-section h2 {
+    font-size: 2rem !important;
+  }
+}

@@ -1,0 +1,322 @@
+##################################################### 
+#           Docker-compose para HIVEMINDNET         #
+##################################################### 
+#
+# Desarrollado por José García Torrescusa y Alejandro Moreno Rodríguez
+#
+# Versión del proyecto: 3.2026
+#
+#==========================================================================#
+# 1. DEFINICIÓN DE REDES A USAR
+#==========================================================================#
+networks:
+    # Red exterior
+    ext_net:
+        driver: bridge
+        ipam:
+            config:
+                - subnet: 10.0.0.0/24
+                  gateway: 10.0.0.254
+    # Red DMZ
+    dmz:
+        driver: bridge
+        ipam:
+            config:
+                - subnet: 172.16.0.0/24
+                  gateway: 172.16.0.254
+    # Red LAN
+    lan:
+        driver: bridge
+        ipam:
+            config:
+                - subnet: 172.16.1.0/24
+                  ip_range: 172.16.1.220/30
+                  gateway: 172.16.1.254
+
+    # Red empresa afectada
+    red_empresa:
+        driver: bridge
+        ipam:
+            config:
+                - subnet: 192.168.10.0/24
+                  gateway: 192.168.10.254
+
+volumes:
+    mariadb_datos:
+    buzon_empresa_b:
+    datos_cowrie:
+    web_empresa:
+
+services:
+    #
+    #==========================================================================#
+    # 2. CORTAFUEGOS
+    #==========================================================================#
+    firewall-dmz-1:
+        image: torrescusa/firewall-dmz-1:terminado
+        container_name: firewall-dmz-1
+        hostname: firewall-dmz-1
+        cap_add:
+            - NET_ADMIN
+        sysctls:
+            - net.ipv4.ip_forward=1
+        ports:
+            # http y https
+            - "10500:80"
+            - "10501:443"
+            # Servidor de Correo (PostFix)
+            - "10525:25"
+            # Servidor DNS
+            - "10553:53/udp"
+            - "10553:53/tcp"
+            - "10502:80"
+        networks:
+            ext_net:
+                ipv4_address: 10.0.0.1 # eth0
+            dmz:
+                ipv4_address: 172.16.0.1 # eth1
+        dns:
+            - 172.16.0.3
+        volumes:
+            - ./reglas-firewall1.sh:/reglas-firewall1.sh
+            - ./llave_compartida.pub:/home/administrador/.ssh/authorized_keys
+            - ./llave_compartida:/home/administrador/llave_compartida
+        command: /bin/bash /reglas-firewall1.sh
+
+    firewall-dmz-2:
+        image: torrescusa/firewall-dmz-2:terminado
+        container_name: firewall-dmz-2
+        hostname: firewall-dmz-2
+        cap_add:
+            - NET_ADMIN
+        sysctls:
+            - net.ipv4.ip_forward=1
+        networks:
+            dmz:
+                ipv4_address: 172.16.0.5 # eth0
+            lan:
+                ipv4_address: 172.16.1.1 # eth1
+        dns:
+            - 172.16.0.3
+        volumes:
+            - ./reglas-firewall2.sh:/reglas-firewall2.sh
+            - ./llave_compartida.pub:/home/administrador/.ssh/authorized_keys
+            - ./llave_compartida:/home/administrador/llave_compartida
+        command: /bin/bash /reglas-firewall2.sh
+    #
+    #==========================================================================#
+    # 3. RED DMZ
+    #==========================================================================#
+    servidor-dns:
+        image: torrescusa/servidor-dns:version-final
+        container_name: servidor-dns
+        hostname: servidor-dns
+        cap_add:
+            - NET_ADMIN
+        networks:
+            dmz:
+                ipv4_address: 172.16.0.3
+        volumes:
+            - ./inicio-bind9-server.sh:/inicio-bind9-server.sh
+        command: /bin/bash /inicio-bind9-server.sh
+
+    servidor-postfix:
+        image: torrescusa/servidor-postfix:2fa
+        container_name: servidor-postfix
+        hostname: servidor-postfix
+        cap_add:
+            - NET_ADMIN
+        networks:
+            dmz:
+                ipv4_address: 172.16.0.4
+        dns:
+            - 172.16.0.3
+        volumes:
+            - ./inicio-postfix-server.sh:/inicio-postfix-server.sh
+            - buzon_empresa_b:/home/empresa-b/Maildir
+        command: /bin/bash /inicio-postfix-server.sh
+
+    cluster-apache-proxy:
+        image: torrescusa/cluster-apache-proxy:terminado
+        container_name: cluster-apache-proxy
+        hostname: cluster-apache-proxy
+        cap_add:
+            - NET_ADMIN
+        networks:
+            dmz:
+                ipv4_address: 172.16.0.10
+        dns:
+            - 172.16.0.3
+        volumes:
+            - ./inicio-cluster.sh:/inicio-cluster.sh
+            - ./proxy_conf:/etc/nginx/conf.d
+        command: /bin/bash /inicio-cluster.sh
+
+    servidor-web-https:
+        image: torrescusa/servidor-web1:phpmail
+        container_name: servidor-web-1
+        hostname: servidor-web-1
+        cap_add:
+            - NET_ADMIN
+        networks:
+            dmz:
+                ipv4_address: 172.16.0.2
+        dns:
+            - 172.16.0.3
+        ports:
+            - "50000:41020"
+        volumes:
+            - ./web_content:/var/www/
+            - buzon_empresa_b:/var/www/html/correos_cliente:ro
+            - ./inicio-apache.sh:/inicio-apache.sh
+        command: /bin/bash /inicio-apache.sh
+
+    servidor-web-https2:
+        image: torrescusa/servidor-web1:phpmail
+        container_name: servidor-web-2
+        hostname: servidor-web-2
+        cap_add:
+            - NET_ADMIN
+        networks:
+            dmz:
+                ipv4_address: 172.16.0.20
+        dns:
+            - 172.16.0.3
+        volumes:
+            - ./web_content:/var/www/
+            - buzon_empresa_b:/var/www/html/correos_cliente:ro
+            - ./inicio-apache.sh:/inicio-apache.sh
+        command: /bin/bash /inicio-apache.sh
+
+    # API REST Honeypot
+    api-rest-honeypot:
+        image: torrescusa/servidor-web1:phpmail
+        container_name: api-rest-honeypot
+        hostname: api-rest
+        cap_add:
+            - NET_ADMIN
+        networks:
+            dmz:
+                ipv4_address: 172.16.0.6
+        dns:
+            - 172.16.0.3
+        volumes:
+            - ./api-content:/var/www/html
+            - ./inicio-api-rest.sh:/inicio-api-rest.sh
+        command: /bin/bash /inicio-api-rest.sh
+    #
+    #==========================================================================#
+    # 3. RED LAN
+    #==========================================================================#
+    servidor-mariadb:
+        image: torrescusa/servidor-mariadb:finalizado
+        container_name: servidor-mariadb
+        hostname: servidor-mariadb
+        cap_add:
+            - NET_ADMIN
+        networks:
+            lan:
+                ipv4_address: 172.16.1.4
+        ports:
+            - "10306:3306" # Acceso local para Beekeeper Studio
+        dns:
+            - 172.16.0.3
+        volumes:
+            - ./datos_hivemindnet:/var/lib/mysql
+            - ./inicio-mariadb-server.sh:/inicio-mariadb-server.sh
+        command: /bin/bash /inicio-mariadb-server.sh
+
+    pc-alejandro:
+        image: torrescusa/pc-cliente:configurado
+        container_name: pc-alejandro
+        hostname: pc-alejandro
+        mac_address: "02:42:ac:10:01:aa"
+        cap_add:
+            - NET_ADMIN
+        depends_on:
+            - servidor-dhcp
+        volumes:
+            - ./lanzamiento-clientes-dhcp.sh:/lanzamiento-clientes-dhcp.sh
+        command: /bin/bash /lanzamiento-clientes-dhcp.sh
+        networks:
+            lan:
+
+    pc-jose:
+        image: torrescusa/pc-cliente:configurado
+        container_name: pc-jose
+        hostname: pc-jose
+        mac_address: "02:42:ac:10:01:bb"
+        cap_add:
+            - NET_ADMIN
+        depends_on:
+            - servidor-dhcp
+        volumes:
+            - ./lanzamiento-clientes-dhcp.sh:/lanzamiento-clientes-dhcp.sh
+        command: /bin/bash /lanzamiento-clientes-dhcp.sh
+        networks:
+            lan:
+
+    servidor-dhcp:
+        image: torrescusa/servidor-dhcp:terminado
+        container_name: servidor-dhcp
+        hostname: servidor-dhcp
+        cap_add:
+            - NET_ADMIN
+        dns:
+            - 172.16.0.3
+        volumes:
+            - ./inicio-isc-dhcp-server.sh:/inicio-isc-dhcp-server.sh
+        command: /bin/bash /inicio-isc-dhcp-server.sh
+        networks:
+            lan:
+                ipv4_address: 172.16.1.2
+
+    #==========================================================================#
+    #                   EMPRESA AFECTADA
+    #==========================================================================#
+    router_empresa:
+        image: torrescusa/firewall-dmz-1:terminado
+        container_name: router_empresa
+        hostname: router_empresa
+        cap_add:
+            - NET_ADMIN
+        sysctls:
+            - net.ipv4.ip_forward=1
+        volumes:
+            - ./reglas-router.sh:/reglas-router.sh
+        command: /bin/bash /reglas-router.sh
+        networks:
+            ext_net:
+                ipv4_address: 10.0.0.2
+            red_empresa:
+                ipv4_address: 192.168.10.1
+
+    web_empresa:
+        image: torrescusa/servidor-web1:phpmail
+        container_name: web_empresa
+        hostname: web_empresa
+        ports:
+            - "8080:80"
+        cap_add:
+            - NET_ADMIN
+        volumes:
+            - ./web_empresa:/var/www/html
+            - ./inicio-apache2.sh:/inicio-apache2.sh
+        networks:
+            red_empresa:
+                ipv4_address: 192.168.10.3
+        command: /bin/bash /inicio-apache2.sh
+
+    honeypot_cowrie:
+        image: torrescusa/honeypot_cowrie:revisado
+        container_name: honeypot_cowrie
+        hostname: honeypot_cowrie
+        cap_add:
+            - NET_ADMIN
+        volumes:
+            - datos_cowrie:/cowrie/cowrie-git/var/log/cowrie
+            - ./inicio-empresa.sh:/inicio-empresa.sh
+        networks:
+            red_empresa:
+                ipv4_address: 192.168.10.4
+        command: /bin/bash ./inicio-empresa.sh

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Iniciar Sesión - HiveMindNET">
+  <title>HiveMindNET - Iniciar Sesión</title>
+
+  <!-- Logo -->
+  <link rel="icon" href="img/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css?v=1.1">
+
+  <style>
+    .auth-container {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-tabs .nav-link {
+      color: #94A3B8;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-weight: 600;
+      padding: 1rem 1.5rem;
+    }
+
+    .nav-tabs .nav-link.active {
+      background: transparent;
+      color: var(--secondary-color);
+      border-bottom: 2px solid var(--secondary-color);
+    }
+
+    .nav-tabs .nav-link:hover:not(.active) {
+      border-color: transparent;
+      color: white;
+    }
+
+    .nav-tabs {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 2rem;
+    }
+
+    .form-control {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: white;
+      padding: 0.8rem 1rem;
+    }
+
+    .form-control:focus {
+      background: rgba(0, 0, 0, 0.8);
+      border-color: var(--secondary-color);
+      color: white;
+      box-shadow: 0 0 0 0.25rem rgba(255, 217, 0, 0.25);
+    }
+
+    .form-label {
+      color: #E2E8F0;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Menú de navegación -->
+  <nav class="navbar navbar-expand-lg navbar-dark py-3">
+    <div class="container">
+      <a class="navbar-brand fs-3" href="index.html"><img src="img/titulo.png" alt="HiveMindNET Logo"></a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link mx-2" href="index.html#about">Sobre HiveMindNET</a></li>
+          <li class="nav-item"><a class="nav-link mx-2" href="index.html#features">Características</a></li>
+          <li class="nav-item"><a class="nav-link mx-2" href="index.html#pricing">Planes</a></li>
+          <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+            <a class="btn btn-custom px-4 py-2 w-100" href="login.html">Iniciar Sesión</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Autenticación -->
+  <section class="d-flex align-items-center" style="min-height: 70vh; padding-top: 10px; padding-bottom: 30px;">
+    <div class="hero-glow" style="top: 50%;"></div>
+    <div class="container relative z-1">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6 col-xl-5">
+          <div class="auth-container fade-in-up">
+
+            <div class="text-center mb-4">
+              <h3 class="fw-bold text-white">Bienvenido de nuevo</h3>
+              <p class="text-secondary">Accede a tu panel de control Honeypot</p>
+            </div>
+
+            <form id="loginForm">
+              <div id="loginAlert" class="alert d-none" role="alert"></div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Correo Electrónico</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="tu@empresa.com" required>
+              </div>
+              <div class="mb-4">
+                <label for="password" class="form-label d-flex justify-content-between">
+                  Contraseña
+                  <a href="#" class="text-decoration-none"
+                    style="color: var(--secondary-color); font-size: 0.85rem;">¿Olvidaste tu contraseña?</a>
+                </label>
+                <input type="password" class="form-control" id="password_hash" name="password_hash" required>
+              </div>
+              <button type="submit" class="btn btn-custom w-100 mb-3">Acceder al Panel</button>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row justify-content-between gy-5">
+        <div class="col-lg-4 col-md-12">
+          <h5 class="text-white fw-bold mb-3 fs-4"><img src="img/titulo.png" alt="HiveMindNET Logo"
+              style="max-width: 250px; height: auto;"></h5>
+          <p class="pe-lg-5">Apostando por el futuro de la seguridad informática. Proyecto nacido por gente que no se
+            conforman con poco.</p>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6">
+          <h6 class="text-white mb-4 fw-bold">Producto</h6>
+          <ul class="list-unstyled">
+            <li class="mb-3"><a href="index.html#features">Características</a></li>
+            <li class="mb-3"><a href="index.html#pricing">Precios y Planes</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4 col-6">
+          <h6 class="text-white mb-4 fw-bold">Recursos</h6>
+          <ul class="list-unstyled">
+            <li class="mb-3"><a href="#">Documentación API</a></li>
+            <li class="mb-3"><a href="#">Repositorio GitHub</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4 col-12">
+          <h6 class="text-white mb-4 fw-bold">Empresa</h6>
+          <ul class="list-unstyled">
+            <li class="mb-3"><a href="index.html#about">Acerca de</a></li>
+            <li class="mb-3"><a href="mailto:contacto@hivemindnet.com">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <div
+        class="border-top border-secondary mt-5 pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <p class="mb-2 mb-md-0">&copy; 2026 HiveMindNET S.L | Todos los derechos reservados.</p>
+        <div class="d-flex gap-4">
+          <a href="legal.html#privacidad">Privacidad</a>
+          <a href="legal.html#condiciones">Términos</a>
+          <a href="legal.html#cookies">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Animación Fade-in -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.fade-in-up').forEach(element => {
+        observer.observe(element);
+      });
+    });
+
+    // Conexión con el fichero login.php (REST-API)
+    document.addEventListener("DOMContentLoaded", function () {
+      const loginForm = document.getElementById('loginForm');
+      const loginAlert = document.getElementById('loginAlert');
+      let fase2FA = false; // Nuestro semáforo
+
+      if (loginForm) {
+        loginForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const submitBtn = loginForm.querySelector('button[type="submit"]');
+          const originalBtnText = submitBtn.textContent;
+
+          // Deshabilitar botón temporalmente
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Procesando...';
+          loginAlert.classList.add('d-none');
+
+          // ==========================================
+          // FASE 1: LOGIN NORMAL
+          // ==========================================
+          if (!fase2FA) {
+            const email = document.getElementById('email').value;
+            const password_hash = document.getElementById('password_hash').value;
+
+            const formData = new FormData();
+            formData.append('email', email);
+            formData.append('password_hash', password_hash);
+
+            try {
+              const response = await fetch('php/login.php', { method: 'POST', body: formData });
+              const result = await response.json();
+
+              if (result.success && result.require_2fa) {
+                fase2FA = true; // Encendemos el semáforo para el próximo clic
+
+                loginAlert.className = 'alert alert-info';
+                loginAlert.textContent = result.message;
+
+                // Ocultamos inputs y mostramos el PIN
+                document.getElementById('email').parentElement.classList.add('d-none');
+                document.getElementById('password_hash').parentElement.classList.add('d-none');
+
+                if (!document.getElementById('codigo_2fa')) {
+                  const pinHtml = `
+                  <div class="mb-4" id="pin_container" class="fade-in-up">
+                        <label for="codigo_2fa" class="form-label" style="color: var(--secondary-color);">Introduce el PIN de 6 dígitos</label>
+                        <input type="text" class="form-control text-center fs-3 fw-bold" id="codigo_2fa" maxlength="6" required autocomplete="off" placeholder="000000">
+                  </div>`;
+                  document.getElementById('password_hash').parentElement.insertAdjacentHTML('afterend', pinHtml);
+                }
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Verificar PIN';
+              } else if (result.success) {
+                window.location.href = 'index.html';
+              } else {
+                loginAlert.className = 'alert alert-danger';
+                loginAlert.textContent = result.message || 'Credenciales incorrectas.';
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+              }
+            } catch (error) {
+              loginAlert.className = 'alert alert-danger';
+              loginAlert.textContent = 'Error de conexión.';
+              submitBtn.disabled = false;
+              submitBtn.textContent = originalBtnText;
+            }
+
+            // ==========================================
+            // FASE 2: VERIFICACIÓN DEL PIN
+            // ==========================================
+          } else {
+            const verifyData = new FormData();
+            verifyData.append('codigo_2fa', document.getElementById('codigo_2fa').value);
+
+            try {
+              const resVerify = await fetch('php/verificacion2fa.php', { method: 'POST', body: verifyData });
+              const verifyResult = await resVerify.json();
+
+              if (verifyResult.success) {
+                loginAlert.className = 'alert alert-success';
+                loginAlert.textContent = verifyResult.message;
+                setTimeout(() => window.location.href = 'php/panel-crud/index.php', 1500);
+              } else {
+                loginAlert.className = 'alert alert-danger';
+                loginAlert.textContent = verifyResult.message;
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Verificar PIN';
+              }
+            } catch (errVerify) {
+              loginAlert.className = 'alert alert-danger';
+              loginAlert.textContent = 'Error interno al verificar.';
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Verificar PIN';
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>
